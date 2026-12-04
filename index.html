@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9e1430">
+<title>Kraków i december</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: varm, lekfull reskompis – lugn och tydlig, som en bra reseapp
+   IDEA: ett vinterkort från Rynek – julmarknadens röda bodar och snö över Mariakyrkans torn
+   PICTURE: Krakóws siluett (Mariakyrkan + Tygbasaren) i snöfall överst på startsidan
+   COLOUR+TYPE: Krakówröd #9e1430 dominant, granngrön stöd, guld som accent; Fraunces rubriker, Manrope text
+   LAYOUT: mobil först, fast flikrad nederst, kort i en kolumn, bottenark för val */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f6,#140a0d);--card:light-dark(#ffffff,#21131a);--ink:light-dark(#22121a,#f6ecef);--mute:light-dark(#6f5d64,#b9a5ad);
+--line:light-dark(#eee3e6,#36222b);--red:#9e1430;--red2:light-dark(#9e1430,#e0526d);--pine:light-dark(#0f5a43,#5fc49d);--gold:#e2a72e;
+--soft:light-dark(#f7e9ec,#2c1820);--pinesoft:light-dark(#e5f2ec,#173329);--shadow:0 1px 2px rgba(60,10,25,.06),0 6px 20px rgba(60,10,25,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec{font-size:13px;font-weight:700;color:var(--mute);margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEM ============ -->
+<style>
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top) + 22px) 0 0}
+.hero .wrap{position:relative;z-index:2}
+.hero small{font-weight:700;opacity:.85;font-size:14px}
+.hero h1{font-size:44px;margin-top:4px}
+.hero p{margin:8px 0 0;opacity:.9;max-width:30ch}
+.sky{display:block;width:100%;height:auto;margin-top:6px;position:relative;z-index:1}
+.flake{fill:#fff;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(260px)}}
+.count{margin-top:-28px;position:relative;z-index:3;padding:18px}
+.count .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.count .n{font-family:Fraunces,serif;font-size:52px;font-weight:700;color:var(--red2);line-height:1}
+.count .l{font-weight:700}
+.dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.dates label{font-size:13px;font-weight:700;color:var(--mute)}
+.dates input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);font-size:16px;margin-top:4px}
+.fl{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.flr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sub{font-size:13px;font-weight:700;color:var(--mute)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;min-height:38px;padding:0 12px;border-radius:9px;font-weight:700;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+#trav{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);font-size:16px}
+.tl{list-style:none;margin:6px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:74px 18px minmax(0,1fr);align-items:center;min-height:46px;position:relative}
+.tl .tm{font-family:Fraunces,serif;font-size:22px;font-weight:700;white-space:nowrap}
+.tl .dot{width:12px;height:12px;border-radius:50%;background:var(--line);justify-self:center;position:relative;z-index:1}
+.tl li:not(:last-child)::after{content:"";position:absolute;left:79px;top:28px;bottom:-18px;width:2px;background:var(--line)}
+.tl .key .dot{background:var(--red2);box-shadow:0 0 0 4px var(--soft)}.tl .key .tm{color:var(--red2)}
+.tl b{display:block;font-size:15px;line-height:1.25}.tl small{color:var(--mute);font-size:13px}
+.src{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.4}
+.quick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.q{padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;box-shadow:var(--shadow)}
+.q b{display:block;font-size:15px}.q span{font-size:13px;color:var(--mute)}
+.q .bar{height:6px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}.q .bar i{display:block;height:100%;background:var(--pine);border-radius:9px;transition:width .4s}
+.facts{padding:4px 16px}
+.fact{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.fact:last-child{border:0}
+.fact .k{flex:none;width:92px;font-size:13px;font-weight:700;color:var(--mute);padding-top:2px}
+</style>
+<section class="view" id="hem">
+  <header class="hero">
+    <div class="wrap">
+      <small>Julresa · Stockholm Arlanda → Kraków</small>
+      <h1>Kraków i december</h1>
+      <p>Pierogi, julmarknad och glögg under Mariakyrkans torn.</p>
+    </div>
+    <svg class="sky" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd37a"/><stop offset="1" stop-color="#e2a72e"/></linearGradient></defs>
+      <circle cx="320" cy="40" r="22" fill="#fff" opacity=".12"/>
+      <g fill="#7a0f25">
+        <rect x="0" y="120" width="400" height="70"/>
+        <path d="M10 120v-22l14-12 14 12v22zM44 120v-30h30v30zM300 120v-26l16-14 16 14v26zM340 120v-34h40v34z"/>
+      </g>
+      <!-- Mariakyrkan -->
+      <g fill="#5c0a1b">
+        <rect x="120" y="52" width="22" height="80"/><path d="M118 54l13-30 13 30z"/><path d="M131 24l-3 -10h6z" fill="url(#gl)"/>
+        <rect x="150" y="70" width="18" height="62"/><path d="M148 72l11-14 11 14z"/>
+        <rect x="140" y="88" width="14" height="44"/>
+      </g>
+      <g fill="url(#gl)"><rect x="126" y="70" width="4" height="8" rx="2"/><rect x="133" y="70" width="4" height="8" rx="2"/><rect x="155" y="88" width="3" height="7" rx="1.5"/><rect x="161" y="88" width="3" height="7" rx="1.5"/></g>
+      <!-- Tygbasaren -->
+      <g fill="#5c0a1b"><rect x="190" y="96" width="100" height="36"/><path d="M190 96h100l-6-8H196z"/>
+        <path d="M196 88l4-8 4 8zM214 88l4-8 4 8zM232 88l4-8 4 8zM250 88l4-8 4 8zM268 88l4-8 4 8zM282 88l4-8 4 8z"/></g>
+      <g fill="url(#gl)" opacity=".9"><path d="M198 132v-14a6 6 0 0112 0v14zM216 132v-14a6 6 0 0112 0v14zM234 132v-14a6 6 0 0112 0v14zM252 132v-14a6 6 0 0112 0v14zM270 132v-14a6 6 0 0112 0v14z"/></g>
+      <!-- julbodar -->
+      <g><path d="M60 150l12-10 12 10z" fill="#fff"/><rect x="62" y="150" width="20" height="14" fill="#b71c3a"/>
+         <path d="M88 150l12-10 12 10z" fill="#fff"/><rect x="90" y="150" width="20" height="14" fill="#0f5a43"/>
+         <path d="M300 150l12-10 12 10z" fill="#fff"/><rect x="302" y="150" width="20" height="14" fill="#0f5a43"/>
+         <path d="M328 150l12-10 12 10z" fill="#fff"/><rect x="330" y="150" width="20" height="14" fill="#b71c3a"/></g>
+      <path d="M0 164c80-10 160 6 240-2s120-4 160 0v28H0z" fill="var(--bg)"/>
+      <g id="snow"></g>
+    </svg>
+  </header>
+  <div class="wrap">
+    <div class="card count">
+      <div class="big"><span class="n" id="cdN">–</span><span class="l" id="cdL">Fyll i era datum</span></div>
+      <div class="dates">
+        <label>Utresa<input type="date" id="dOut"></label>
+        <label>Flyget går<input type="time" id="tOut"></label>
+        <label>Hemresa<input type="date" id="dHome"></label>
+        <label>Flyget hem går<input type="time" id="tHome"></label>
+      </div>
+      <div class="fl" id="fl" hidden>
+        <div class="flr"><span class="sub">Marginal på Arlanda</span>
+          <div class="seg" role="group" aria-label="Marginal"><button data-m="120">2 h</button><button data-m="150">2,5 h</button><button data-m="180">3 h</button></div></div>
+        <div class="flr"><span class="sub">Restid hemifrån</span>
+          <select id="trav" aria-label="Restid till Arlanda"><option value="0">Välj…</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 h</option><option value="75">1 h 15 min</option><option value="90">1 h 30 min</option><option value="120">2 h</option></select></div>
+        <ol class="tl" id="tl"></ol>
+        <p class="src">Swedavia rekommenderar 2–2,5 h före avgång inom Europa. Välj gärna 2,5 h i jultrafiken eller med incheckat bagage.</p>
+      </div>
+    </div>
+    <div class="sec">Snabbt</div>
+    <div class="quick">
+      <button class="q" data-go="packa"><b>Packlistan</b><span id="qPack">0 av 0 klart</span><div class="bar"><i id="qBar" style="width:0"></i></div></button>
+      <button class="q" data-go="stallen"><b>Ställen</b><span id="qPlaces">tips att kolla in</span></button>
+      <button class="q" data-go="plan"><b>Dag för dag</b><span id="qPlan">Planera dagarna</span></button>
+      <button class="q" data-go="info"><b>Bra att veta</b><span>Pengar, parlör, resa</span></button>
+    </div>
+    <div class="sec">Kraków på en minut</div>
+    <div class="card facts">
+      <div class="fact"><span class="k">Valuta</span><span>Złoty (PLN). Kort funkar nästan överallt – välj alltid att betala i <b>PLN</b>, inte SEK.</span></div>
+      <div class="fact"><span class="k">Tid</span><span>Samma tidszon som Sverige.</span></div>
+      <div class="fact"><span class="k">Nödnummer</span><span><b>112</b></span></div>
+      <div class="fact"><span class="k">Julmarknad</span><span>Rynek Główny, från 27 nov. Öppettiderna skiljer mellan källor – räkna med förmiddag till kväll.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PACKA ============ -->
+<style>
+.top{padding:calc(env(safe-area-inset-top) + 22px) 0 6px}
+.top h1{font-size:34px}.top p{margin:6px 0 0;color:var(--mute)}
+.prog{display:flex;align-items:center;gap:16px;padding:16px;margin-top:16px}
+.ring{width:64px;height:64px;flex:none}
+.prog b{font-size:18px;display:block}.prog span{color:var(--mute);font-size:14px}
+.grp{margin-top:14px;overflow:hidden}
+.grp summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;min-height:52px}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary h3{font-size:19px;flex:1}
+.grp summary .c{font-size:13px;font-weight:700;color:var(--mute);background:var(--soft);padding:3px 9px;border-radius:99px}
+.grp summary .c.done{background:var(--pinesoft);color:var(--pine)}
+.grp summary svg{width:18px;transition:transform .2s;color:var(--mute)}
+.grp[open] summary svg{transform:rotate(180deg)}
+.item{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line);min-height:52px}
+.item input{appearance:none;width:26px;height:26px;flex:none;border:2px solid var(--line);border-radius:8px;display:grid;place-content:center;margin:0;background:var(--bg)}
+.item input:checked{background:var(--pine);border-color:var(--pine)}
+.item input:checked::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.item label{flex:1;cursor:pointer}
+.item label small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.item input:checked+label{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line)}
+.item .x{border:0;background:none;color:var(--mute);width:40px;height:40px;border-radius:10px;font-size:20px}
+.tag{font-size:12px;font-weight:800;color:var(--red2);background:var(--soft);padding:2px 8px;border-radius:99px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.add{display:flex;gap:8px;margin-top:16px}
+.add input,.add select{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px}
+.add input{flex:1}
+.add select{max-width:120px}
+.linkbtn{border:0;background:none;color:var(--mute);font-weight:700;font-size:14px;padding:14px 0;text-decoration:underline}
+</style>
+<section class="view" id="packa">
+  <div class="wrap">
+    <div class="top"><h1>Inför resan</h1><p>Packlistan för en kall decembervecka. Bocka av allt eftersom – det sparas i telefonen.</p></div>
+    <div class="card prog">
+      <svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--line)" stroke-width="7"/><circle id="ringFg" cx="32" cy="32" r="27" fill="none" stroke="var(--pine)" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6" transform="rotate(-90 32 32)" style="transition:stroke-dashoffset .4s"/><text id="ringT" x="32" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">0%</text></svg>
+      <div><b id="progB">0 av 0 packat</b><span id="progS">Dags att börja!</span></div>
+    </div>
+    <div id="packList"></div>
+    <form class="add" id="addForm"><input id="addTxt" placeholder="Lägg till egen sak…" aria-label="Ny sak"><select id="addCat" aria-label="Kategori"></select><button class="btn pri" aria-label="Lägg till">+</button></form>
+    <button class="linkbtn" id="resetPack">Avmarkera allt</button>
+  </div>
+</section>
+
+<!-- ============ STÄLLEN ============ -->
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;margin:0 -16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.area{font-family:Fraunces,serif;font-size:24px;margin:24px 0 2px}
+.areaP{color:var(--mute);margin:0 0 6px;font-size:15px}
+.pl{padding:16px;margin-top:12px;position:relative}
+.pl .hd{display:flex;gap:12px;align-items:flex-start}
+.ic{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff}
+.ic svg{width:22px;height:22px}
+.pl h3{font-size:20px}
+.pl .ty{font-size:13px;color:var(--mute);font-weight:600;margin-top:3px}
+.pl p{margin:10px 0 0;font-size:15.5px}
+.must{font-size:12px;font-weight:800;background:var(--gold);color:#3a2300;padding:2px 8px;border-radius:99px;margin-left:4px;white-space:nowrap;vertical-align:2px}
+.mine{font-size:12px;font-weight:800;background:var(--pinesoft);color:var(--pine);padding:2px 8px;border-radius:99px;white-space:nowrap;vertical-align:2px}
+.note{display:flex;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.4}
+.note svg{width:18px;height:18px;flex:none;color:var(--red2);margin-top:1px}
+.dish{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dish span{font-size:13px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);font-weight:600}
+.dish i{font-style:normal;color:var(--pine);font-weight:800}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.acts .btn{flex:1 1 auto;font-size:14px;padding:0 12px}
+.fav{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;border-radius:12px;color:var(--mute)}
+.fav svg{width:24px;height:24px}
+.fav[aria-pressed=true]{color:var(--red2)}
+.fav[aria-pressed=true] path{fill:currentColor}
+.pl .hd>div:last-child{padding-right:36px}
+.inplan{font-size:12px;font-weight:800;color:var(--pine);margin-top:6px;display:block}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+</style>
+<section class="view" id="stallen">
+  <div class="wrap">
+    <div class="top"><h1>Ställen</h1><p>Tipsen vi fått, sorterade per område. Tryck på hjärtat för favoriter.</p></div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter"></div>
+    <div id="placeList"></div>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<style>
+.day{margin-top:14px;padding:16px}
+.day .dh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.day h3{font-size:21px}
+.day .dd{font-size:13px;color:var(--mute);font-weight:700}
+.stop{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);margin-top:10px}
+.stop .num{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.stop span{flex:1;font-weight:600}
+.stop button{width:40px;height:40px;border:0;background:none;color:var(--mute);border-radius:10px;font-size:18px}
+.day .hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.day .acts .btn{flex:1}
+</style>
+<section class="view" id="plan">
+  <div class="wrap">
+    <div class="top"><h1>Dag för dag</h1><p>Lägg till ställen från fliken Ställen. Öppna dagens rutt till fots i Google Maps.</p></div>
+    <div id="dayList"></div>
+  </div>
+</section>
+
+<!-- ============ INFO ============ -->
+<style>
+.phr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.phr:first-child{border:0}
+.phr b{font-size:17px}.phr small{color:var(--mute);font-size:13px;grid-column:1}
+.phr em{font-style:normal;font-weight:600;grid-row:1/3;grid-column:2;text-align:right;font-size:14px;color:var(--pine)}
+.tip{padding:14px 16px;border-top:1px solid var(--line)}.tip:first-child{border:0}
+.tip b{display:block}.tip span{color:var(--mute);font-size:15px}
+</style>
+<section class="view" id="info">
+  <div class="wrap">
+    <div class="top"><h1>Bra att veta</h1><p>Det lilla som gör resan smidigare.</p></div>
+    <div class="sec">Pengar &amp; vardag</div>
+    <div class="card">
+      <div class="tip"><b>Betala i złoty</b><span>Får du frågan "PLN eller SEK?" i kortterminal eller uttagsautomat – välj PLN. Omräkningen till SEK på plats ger nästan alltid sämre kurs.</span></div>
+      <div class="tip"><b>Dricks</b><span>Runt 10 % på restaurang är vanligt om servicen var bra. Säger du "dziękuję" när du lämnar över pengarna kan det tolkas som "behåll växeln".</span></div>
+      <div class="tip"><b>Eluttag</b><span>Samma typ av eurokontakter som hemma – ingen adapter behövs för vanliga laddare.</span></div>
+      <div class="tip"><b>Flygplatsen → stan</b><span>Tåg går direkt från Kraków Airport till centralstationen Kraków Główny, sedan en kort promenad genom Planty-parken till torget.</span></div>
+      <div class="tip"><b>Kullersten + is</b><span>Gamla stan är kullersten. Skor med grovt mönster gör stor skillnad om det fryser.</span></div>
+    </div>
+    <div class="sec">Minimal parlör</div>
+    <div class="card" id="phrases"></div>
+    <div class="sec">Värt att veta om tipsen</div>
+    <div class="card">
+      <div class="tip"><b>Bar Mleczny – gå på måndag</b><span>Enligt tipset är kön kortast då. Mjölkbarer har självservering: beställ i kassan, hämta vid luckan, lämna brickan.</span></div>
+      <div class="tip"><b>Rynek Underground är stängt vissa dagar</b><span>Andra måndagen i månaden (14 dec) samt 24–25 dec. Biljetterna är tidsbokade och begränsade – boka i förväg.</span></div>
+      <div class="tip"><b>Julafton och juldagen</b><span>Många ställen har ändrade tider eller håller stängt. Kolla Google Maps innan ni går.</span></div>
+    </div>
+    <p style="color:var(--mute);font-size:13px;margin:22px 0 8px">Öppettider och datum ändras – dubbelkolla alltid på plats eller i Google Maps.</p>
+  </div>
+</section>
+
+<!-- ============ FLIKAR + ARK ============ -->
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;text-decoration:none;color:var(--mute);font-size:11.5px;font-weight:700;border-radius:12px}
+.tabs svg{width:24px;height:24px}
+.tabs a[aria-current=page]{color:var(--red2)}
+.tabs a[aria-current=page] .pill{background:var(--soft)}
+.pill{padding:3px 16px;border-radius:99px;display:grid;place-items:center;transition:background .2s}
+.scrim{position:fixed;inset:0;background:rgba(20,5,10,.45);z-index:30;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;max-width:560px;margin:0 auto}
+.sheet.on{transform:none}.scrim.on{display:block}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-size:21px;margin-bottom:12px}
+.sheet .opt{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:8px;font-weight:700}
+.sheet .opt[aria-pressed=true]{border-color:var(--pine);background:var(--pinesoft);color:var(--pine)}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<nav class="tabs" aria-label="Flikar">
+  <a href="#hem" data-t="hem"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span>Hem</a>
+  <a href="#packa" data-t="packa"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M9 12l2 2 4-4"/></svg></span>Packa</a>
+  <a href="#stallen" data-t="stallen"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Ställen</a>
+  <a href="#plan" data-t="plan"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Plan</a>
+  <a href="#info" data-t="info"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>Bra att veta</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="grab"></div><h3 id="shT">Lägg till i plan</h3><div id="shBody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='krk26:';
+const load=(k,d)=>{try{const v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- DATA ---------- */
+const PACK=[
+ {id:'dok',n:'Dokument & pengar',i:[
+  ['pass','Pass eller nationellt ID-kort','Polen är Schengen – ID-kort räcker, men kolla flygbolagets krav'],
+  ['bp','Boardingkort i appen'],
+  ['ehic','EU-kortet (europeiska sjukförsäkringskortet)'],
+  ['fors','Reseförsäkring koll','Ingår ofta i hemförsäkringen eller kortet ni betalar resan med'],
+  ['kort','Två olika bankkort','Om det ena spärras eller tappas'],
+  ['hotel','Hotellbokning sparad offline']]},
+ {id:'klad',n:'Kläder för kyla',i:[
+  ['jacka','Varm vinterjacka'],
+  ['mossa','Mössa, vantar och halsduk'],
+  ['under','Underställ / tunna ullager','Skönt efter timmar på julmarknaden'],
+  ['skor','Vattentäta skor med bra grepp','Kullersten + is = halt'],
+  ['ull','Ullsockor'],
+  ['trojor','Tröjor att lägga i lager'],
+  ['fin','En finare outfit','Till middagen på Wesele']]},
+ {id:'tek',n:'Teknik',i:[
+  ['ladd','Mobil + laddare'],
+  ['pb','Powerbank','Ska ligga i handbagaget, inte i incheckat'],
+  ['lur','Hörlurar till flyget'],
+  ['kam','Kamera + extra batteri','Kyla tömmer batterier snabbare']]},
+ {id:'hand',n:'Handbagage & flyg',i:[
+  ['vat','Vätskor packade enligt Arlandas regler','Reglerna har ändrats på vissa flygplatser – kolla innan'],
+  ['snack','Snacks och vattenflaska (tom genom säkerheten)'],
+  ['med','Mediciner i handbagaget']]},
+ {id:'hyg',n:'Hygien',i:[
+  ['tand','Tandborste & tandkräm'],
+  ['lapp','Läppbalsam och handkräm','Kall luft torkar ut'],
+  ['smink','Hudvård / smink']]},
+ {id:'smart',n:'Claudes extratips',mine:1,i:[
+  ['offl','Ladda ner Kraków offline i Google Maps'],
+  ['taxi','Installera en taxi-app (t.ex. Bolt eller Uber)'],
+  ['bord','Boka bord på Wesele i förväg','Populärt i julhandeln – särskilt helger'],
+  ['ryn','Boka biljetter till Rynek Underground','Begränsat antal per tidslucka'],
+  ['pase','Tygpåse för julmarknadsfynd'],
+  ['varm','Handvärmare'],
+  ['check','Checka in online dagen innan']]}
+];
+
+const ic={
+ food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a3 3 0 006 0V3M10 3v18M17 3c-2 2-2 7 0 9v9"/></svg>',
+ cafe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 10h1.5a2.5 2.5 0 010 5H17M8 3v3M12 3v3"/></svg>',
+ sight:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V9l3-5 3 5v12M11 21v-8h8v8M3 21h18M8 12v2"/></svg>',
+ market:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M3 10h18M10 20v-5h4v5"/></svg>'
+};
+const col={food:'#9e1430',cafe:'#8a5a2b',sight:'#0f5a43',market:'#b7791f'};
+const warn='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>';
+
+const PLACES=[
+ {id:'wesele',a:'gamla',t:'food',n:'Wesele',ty:'Polsk restaurang · Gamla stan',q:'Restauracja Wesele, Rynek Główny, Kraków',
+  d:'En fantastisk upplevelse av polsk kultur – och pierogi. Mmm!'},
+ {id:'mleczny',a:'gamla',t:'food',n:'Bar Mleczny Pod Temidą',ty:'Mjölkbar · Grodzka 43',q:'Bar Mleczny Pod Temidą, Grodzka 43, Kraków',must:1,
+  d:'Snabbmat från kommunisttiden – husmanskost av hög kvalitet till låga priser. Ett måste!',
+  note:'Gå hit på en måndag – annars kan kön bli otroligt lång.',
+  dish:[['Barszcz','veg'],['Żurek','kött'],['Fasolka po bretońsku','veg'],['Kotlet schabowy','kött']]},
+ {id:'charlotte',a:'gamla',t:'cafe',n:'Charlotte',ty:'Bageri & lunch · Plac Szczepański',q:'Charlotte, Plac Szczepański, Kraków',
+  d:'Bageri, lunch och – varför inte – en mimosa. Allt på ett och samma ställe.'},
+ {id:'pino',a:'gamla',t:'food',n:'Pino',ty:'Italienskt · Szczepańska 4',q:'Pino, Szczepańska 4, Kraków',
+  d:'Fantastiska pizzor och instagramredo drinkar.'},
+ {id:'maria',a:'gamla',t:'sight',n:'Mariakyrkan',ty:'Bazylika Mariacka · Rynek Główny',q:'Bazylika Mariacka, Kraków',must:1,
+  d:'Ett måste! Lyssna efter trumpetsignalen från tornet varje hel timme.'},
+ {id:'jul',a:'gamla',t:'market',n:'Julmarknaden',ty:'Rynek Główny',q:'Rynek Główny, Kraków',mine:1,
+  d:'Hela anledningen till resan. Glögg, oscypek (rökt fårost) och hantverk mellan Tygbasaren och Mariakyrkan. Mindre hantverksmarknad på Mały Rynek bredvid.'},
+ {id:'rynek',a:'gamla',t:'sight',n:'Rynek Underground',ty:'Museum under torget · Rynek Główny 1',q:'Podziemia Rynku, Rynek Główny 1, Kraków',
+  d:'Om ni får extra tid – medeltida Kraków under torget.',
+  note:'Stängt 14 dec samt 24–25 dec. Boka biljett i förväg.'},
+ {id:'wawel',a:'gamla',t:'sight',n:'Wawelslottet',ty:'Slott & katedral',q:'Wawel, Kraków',
+  d:'Se det från utsidan – det räcker! Fin promenad längs Wisła nedanför.'},
+ {id:'kawalerka',a:'kaz',t:'cafe',n:'KawaLerka',ty:'Kafé · Kazimierz',q:'KawaLerka, Kazimierz, Kraków',
+  d:'Fint kaffe och världens bästa cheesecake.'},
+ {id:'hummus',a:'kaz',t:'food',n:'Hummus Amamamusi',ty:'Hål i väggen · Meiselsa 4',q:'Hummus Amamamusi, Meiselsa 4, Kraków',
+  d:'Litet ställe med bästa shakshukan – och massor av sorters hummus.',
+  note:'Enligt äldre uppgifter stängt på söndagar – kolla innan.'},
+ {id:'okraglak',a:'kaz',t:'market',n:'Okrąglak',ty:'Matmarknad · Plac Nowy',q:'Okrąglak, Plac Nowy, Kraków',
+  d:'Falafel, zapiekanki (polsk baguettepizza) – you name it.'},
+ {id:'hamsa',a:'kaz',t:'food',n:'Hamsa',ty:'Mellanöstern · Kazimierz',q:'Hamsa, Szeroka, Kraków',
+  d:'Hummus och falafel – god, men ganska turistisk.'}
+];
+const AREAS={gamla:['Gamla stan','Rynek, Mariakyrkan och Wawel – allt inom gångavstånd.'],kaz:['Kazimierz','Gamla judiska kvarteret: synagogor, hippa ställen och bohemiska kaféer.']};
+const PHR=[['Dzień dobry','djen dåbry','Goddag / hej'],['Dziękuję','djen-kåje','Tack'],['Proszę','pråsje','Varsågod / snälla'],['Poproszę…','på-pråsje','Jag tar…'],['Przepraszam','pschepraschamm','Ursäkta'],['Rachunek, proszę','rahånek pråsje','Notan, tack'],['Na zdrowie!','na sdråvje','Skål!'],['Smacznego!','smatchnägå','Smaklig måltid']];
+
+/* ---------- STATE ---------- */
+let checked=load('checked',{}),custom=load('custom',[]),favs=load('favs',{}),plan=load('plan',{}),dates=load('dates',{}),filter='alla';
+const mapsQ=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const mapsDir=q=>'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(q);
+const P=id=>PLACES.find(p=>p.id===id);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)};
+
+/* ---------- DAYS ---------- */
+const parseD=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'short'});
+function days(){
+ const a=parseD(dates.out),b=parseD(dates.home);
+ if(a&&b&&b>=a){const out=[];for(let d=new Date(a),i=1;d<=b&&i<=14;d.setDate(d.getDate()+1),i++)out.push({k:'d'+i,t:'Dag '+i,s:fmt(d),mon:d.getDay()===1});return out}
+ return [1,2,3,4].map(i=>({k:'d'+i,t:'Dag '+i,s:''}));
+}
+
+/* ---------- HEM ---------- */
+const withT=(d,t)=>{const x=parseD(d);if(!x)return null;if(t){const[h,m]=t.split(':').map(Number);x.setHours(h,m)}return x};
+const hm=d=>d.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
+const dshort=d=>d.toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'});
+function renderFlight(){
+ const fl=$('#fl'),dep=dates.outT?withT(dates.out,dates.outT):null;fl.hidden=!dep;
+ const mg=dates.margin||150,tr=+dates.travel||0;
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===mg));
+ $('#trav').value=String(tr);
+ if(!dep){$('#tl').innerHTML='';return}
+ const atA=new Date(dep-mg*6e4),leave=new Date(atA-tr*6e4);
+ const row=(d,t,s,k)=>`<li class="${k?'key':''}"><span class="tm">${hm(d)}</span><span class="dot"></span><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></li>`;
+ const lab=d=>d.toDateString()!==dep.toDateString()?dshort(d):'';
+ $('#tl').innerHTML=(tr?row(leave,'Lämna hemmet',lab(leave)||'Senast',0):'')
+  +row(atA,'Vara på Arlanda',(lab(atA)?lab(atA)+' · ':'')+'senast',1)
+  +row(dep,'Flyget till Kraków går',dshort(dep),0)
+  +(dates.homeT&&dates.home?row(withT(dates.home,dates.homeT),'Flyget hem går',dshort(withT(dates.home,dates.homeT)),0):'');
+}
+function renderHome(){
+ $('#dOut').value=dates.out||'';$('#dHome').value=dates.home||'';$('#tOut').value=dates.outT||'';$('#tHome').value=dates.homeT||'';
+ renderFlight();
+ const a=parseD(dates.out),n=$('#cdN'),l=$('#cdL');
+ if(a){const t=new Date();t.setHours(0,0,0,0);const diff=Math.round((a-t)/864e5);
+  const dep=dates.outT?withT(dates.out,dates.outT):null,ms=dep?dep-new Date():0;
+  if(diff>1){n.textContent=diff;l.textContent='dagar kvar till Kraków'}
+  else if(dep&&ms>0){const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);n.textContent=h+' h '+m+' min';l.textContent='till avgång'}
+  else if(diff===1){n.textContent='1';l.textContent='dag kvar – imorgon!'}
+  else if(diff===0){n.textContent='Idag';l.textContent='Trevlig resa!'}
+  else{n.textContent='På plats';l.textContent='Smacznego!'}}
+ else{n.textContent='–';l.textContent='Fyll i era datum'}
+ const tot=allItems().length,done=allItems().filter(x=>checked[x.id]).length;
+ $('#qPack').textContent=done+' av '+tot+' klart';$('#qBar').style.width=(tot?done/tot*100:0)+'%';
+ const f=Object.values(favs).filter(Boolean).length;
+ $('#qPlaces').textContent=PLACES.length+' ställen'+(f?' · '+f+' favoriter':'');
+ const pc=Object.values(plan).flat().length;$('#qPlan').textContent=pc?pc+' stopp planerade':'Planera dagarna';
+}
+const DK={dOut:'out',dHome:'home',tOut:'outT',tHome:'homeT'};
+Object.keys(DK).forEach(id=>$('#'+id).addEventListener('change',e=>{dates[DK[id]]=e.target.value;save('dates',dates);renderHome();renderPlan()}));
+document.querySelector('.seg').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;dates.margin=+m;save('dates',dates);renderFlight()});
+$('#trav').addEventListener('change',e=>{dates.travel=+e.target.value;save('dates',dates);renderFlight()});
+setInterval(renderHome,60000);
+
+/* ---------- PACKA ---------- */
+const allItems=()=>PACK.flatMap(g=>g.i.map(([id])=>({id}))).concat(custom.map(c=>({id:c.id})));
+function renderPack(){
+ const open=new Set([...document.querySelectorAll('.grp[open]')].map(d=>d.dataset.g));
+ const first=!document.querySelector('.grp');
+ $('#packList').innerHTML=PACK.map((g,gi)=>{
+  const items=g.i.map(([id,t,s])=>({id,t,s})).concat(custom.filter(c=>c.cat===g.id).map(c=>({...c,own:1})));
+  const d=items.filter(x=>checked[x.id]).length;
+  return `<details class="card grp" data-g="${g.id}" ${(first?gi<2:open.has(g.id))?'open':''}><summary><h3>${esc(g.n)}</h3><span class="c ${d===items.length?'done':''}">${d}/${items.length}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+  ${items.map(x=>`<div class="item"><input type="checkbox" id="c_${x.id}" data-id="${x.id}" ${checked[x.id]?'checked':''}><label for="c_${x.id}">${esc(x.t)}${x.own?'<span class="tag">egen</span>':''}${x.s?`<small>${esc(x.s)}</small>`:''}</label>${x.own?`<button class="x" data-del="${x.id}" aria-label="Ta bort">×</button>`:''}</div>`).join('')}</details>`}).join('');
+ const tot=allItems().length,done=allItems().filter(x=>checked[x.id]).length,p=tot?done/tot:0;
+ $('#ringFg').setAttribute('stroke-dashoffset',169.6*(1-p));$('#ringT').textContent=Math.round(p*100)+'%';
+ $('#progB').textContent=done+' av '+tot+' packat';
+ $('#progS').textContent=p===1?'Allt klart – dags för Kraków!':p>.5?'Bra jobbat, snart klara':'Dags att börja!';
+ renderHome();
+}
+$('#addCat').innerHTML=PACK.map(g=>`<option value="${g.id}">${esc(g.n.split(' ')[0])}</option>`).join('');
+$('#packList').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;checked[id]=e.target.checked;save('checked',checked);renderPack()});
+$('#packList').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;custom=custom.filter(c=>c.id!==id);delete checked[id];save('custom',custom);save('checked',checked);renderPack();toast('Borttagen')});
+$('#addForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#addTxt').value.trim();if(!t)return;const cat=$('#addCat').value;custom.push({id:'u'+Date.now(),t,cat});save('custom',custom);$('#addTxt').value='';const d=document.querySelector(`.grp[data-g="${cat}"]`);if(d)d.open=true;renderPack();toast('Tillagd')});
+$('#resetPack').addEventListener('click',()=>{const b=$('#resetPack');if(b.dataset.c){checked={};save('checked',checked);renderPack();b.textContent='Avmarkera allt';delete b.dataset.c;toast('Listan nollställd')}else{b.dataset.c=1;b.textContent='Tryck igen för att bekräfta';setTimeout(()=>{b.textContent='Avmarkera allt';delete b.dataset.c},3000)}});
+
+/* ---------- STÄLLEN ---------- */
+const FIL=[['alla','Alla'],['fav','Favoriter'],['food','Mat'],['cafe','Kafé'],['sight','Sevärdheter'],['market','Marknader']];
+const inPlan=id=>days().filter(d=>(plan[d.k]||[]).includes(id)).map(d=>d.t);
+function renderPlaces(){
+ $('#chips').innerHTML=FIL.map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join('');
+ const ok=p=>filter==='alla'||(filter==='fav'?favs[p.id]:p.t===filter);
+ let h='';
+ for(const a of ['gamla','kaz']){
+  const list=PLACES.filter(p=>p.a===a&&ok(p));if(!list.length)continue;
+  h+=`<h2 class="area">${AREAS[a][0]}</h2><p class="areaP">${AREAS[a][1]}</p>`+list.map(p=>{const ip=inPlan(p.id);return `<article class="card pl">
+   <button class="fav" data-fav="${p.id}" aria-pressed="${!!favs[p.id]}" aria-label="Favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.4 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+   <div class="hd"><div class="ic" style="background:${col[p.t]}">${ic[p.t]}</div><div><h3>${esc(p.n)}${p.must?' <span class="must">Måste</span>':''}${p.mine?' <span class="mine">Claudes tillägg</span>':''}</h3><div class="ty">${esc(p.ty)}</div>${ip.length?`<span class="inplan">I planen: ${ip.join(', ')}</span>`:''}</div></div>
+   <p>${esc(p.d)}</p>
+   ${p.dish?`<div class="dish">${p.dish.map(([n,v])=>`<span>${esc(n)} <i>${v}</i></span>`).join('')}</div>`:''}
+   ${p.note?`<div class="note">${warn}<span>${esc(p.note)}</span></div>`:''}
+   <div class="acts"><a class="btn pri" href="${mapsQ(p.q)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Karta</a><a class="btn" href="${mapsDir(p.q)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l7-15 7 15-7-4z"/></svg>Gå dit</a><button class="btn" data-add="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M12 10v7M8.5 13.5h7"/></svg>Plan</button></div>
+  </article>`}).join('');
+ }
+ $('#placeList').innerHTML=h||'<div class="empty">Inga favoriter än – tryck på hjärtat på ett ställe.</div>';
+}
+$('#chips').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;filter=f;renderPlaces()});
+$('#placeList').addEventListener('click',e=>{
+ const fb=e.target.closest('[data-fav]');if(fb){const id=fb.dataset.fav;favs[id]=!favs[id];save('favs',favs);renderPlaces();renderHome();toast(favs[id]?'Sparad som favorit':'Borttagen från favoriter');return}
+ const ab=e.target.closest('[data-add]');if(ab)openSheet(ab.dataset.add);
+});
+
+/* ---------- SHEET ---------- */
+let sheetFor=null;
+function openSheet(id){sheetFor=id;const p=P(id);$('#shT').textContent=p.n+' – vilken dag?';
+ $('#shBody').innerHTML=days().map(d=>{const on=(plan[d.k]||[]).includes(id);return `<button class="opt" data-day="${d.k}" aria-pressed="${on}"><span>${d.t}${d.s?' · '+esc(d.s):''}${d.mon&&id==='mleczny'?' · måndag!':''}</span><span>${on?'✓ Tillagd':'+'}</span></button>`}).join('');
+ $('#scrim').classList.add('on');$('#sheet').classList.add('on');$('#shBody .opt')?.focus()}
+const closeSheet=()=>{$('#scrim').classList.remove('on');$('#sheet').classList.remove('on')};
+$('#scrim').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const k=b.dataset.day,l=plan[k]||(plan[k]=[]);
+ if(l.includes(sheetFor)){plan[k]=l.filter(x=>x!==sheetFor);toast('Borttagen från '+b.textContent.split(' ·')[0])}else{l.push(sheetFor);toast('Tillagd!')}
+ save('plan',plan);closeSheet();renderPlaces();renderPlan();renderHome()});
+
+/* ---------- PLAN ---------- */
+function route(ids){const q=ids.map(i=>P(i).q);if(q.length===1)return mapsDir(q[0]);
+ return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+encodeURIComponent(q[0])+'&destination='+encodeURIComponent(q[q.length-1])+(q.length>2?'&waypoints='+encodeURIComponent(q.slice(1,-1).join('|')):'')}
+function renderPlan(){
+ $('#dayList').innerHTML=days().map(d=>{const l=(plan[d.k]||[]).filter(P);return `<div class="card day"><div class="dh"><h3>${d.t}</h3><span class="dd">${esc(d.s)}</span></div>
+  ${d.mon?'<p class="hint">Måndag – perfekt dag för Bar Mleczny.</p>':''}
+  ${l.length?l.map((id,i)=>`<div class="stop"><span class="num">${i+1}</span><span>${esc(P(id).n)}</span>${i>0?`<button data-up="${d.k}|${i}" aria-label="Flytta upp">↑</button>`:''}<button data-rm="${d.k}|${id}" aria-label="Ta bort">×</button></div>`).join('')
+  +`<div class="acts"><a class="btn pri" href="${route(l)}" target="_blank" rel="noopener">Dagens rutt i Maps</a></div>`
+  :'<p class="hint">Inget planerat än. Välj "Plan" på ett ställe.</p>'}</div>`}).join('')
+  +(dates.out?'':'<p style="color:var(--mute);font-size:14px;margin-top:16px">Tips: fyll i datum på Hem-fliken så får dagarna veckodag och datum.</p>');
+}
+$('#dayList').addEventListener('click',e=>{const r=e.target.dataset.rm,u=e.target.dataset.up;
+ if(r){const[k,id]=r.split('|');plan[k]=plan[k].filter(x=>x!==id)}
+ else if(u){const[k,i]=u.split('|');const l=plan[k],n=+i;[l[n-1],l[n]]=[l[n],l[n-1]]}else return;
+ save('plan',plan);renderPlan();renderPlaces();renderHome()});
+
+/* ---------- INFO ---------- */
+$('#phrases').innerHTML=PHR.map(([p,u,s])=>`<div class="phr"><b>${esc(p)}</b><small>uttalas ungefär "${esc(u)}"</small><em>${esc(s)}</em></div>`).join('');
+
+/* ---------- ROUTING ---------- */
+const TABS=['hem','packa','stallen','plan','info'];
+function go(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'hem';
+ TABS.forEach(x=>{$('#'+x).classList.toggle('on',x===t);const a=document.querySelector(`[data-t="${x}"]`);x===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ window.scrollTo(0,0)}
+window.addEventListener('hashchange',go);
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>location.hash=b.dataset.go));
+
+/* ---------- SNÖ ---------- */
+const sn=$('#snow');let s='';for(let i=0;i<40;i++){const x=(i*97)%400,r=.8+(i%4)*.5,du=6+(i%7),de=-(i*.73)%du;s+=`<circle class="flake" cx="${x}" cy="${-10-(i%5)*8}" r="${r}" opacity="${.5+(i%3)*.2}" style="animation-duration:${du}s;animation-delay:${de}s"/>`}sn.innerHTML=s;
+
+renderPack();renderPlaces();renderPlan();go();
+}
+</script>
+</body>
+</html>
