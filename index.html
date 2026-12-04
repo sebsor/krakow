@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#9e1430">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kraków">
 <title>Kraków i december</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -602,6 +609,9 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
 {let h='';for(let i=0;i<55;i++){const z=1.6+(i*37%10)/10*3.4,du=7+(i*53%90)/10;h+=`<span class="col" style="left:${(i*61.8)%100}%;--p:${(i*29)%100}%;--d:${du}s;--dl:-${(i*1.37)%du}s"><i class="fk" style="width:${z}px;height:${z}px;opacity:${.45+(i*17%10)/20}"></i></span>`}$('#snow').innerHTML=h}
 
 renderPack();renderPlaces();renderPlan();go();
+
+/* ---------- INSTALLERBAR APP (service worker) ---------- */
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 </body>
